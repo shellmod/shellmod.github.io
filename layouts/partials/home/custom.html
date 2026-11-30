@@ -1,11 +1,8 @@
-{{/* Custom homepage: Shellmod */}}
+{{/* Custom homepage: short intro + latest posts */}}
 {{ $author := .Site.Params.Author }}
 {{ $hero := resources.Get "img/hero-home.jpg" }}
 {{ $avatar := resources.Get $author.image }}
-{{ $quote1 := resources.Get "img/quote-tired.jpg" }}
-{{ $quote2 := resources.Get "img/quote-better.jpg" }}
 
-{{/* ---------- HERO ---------- */}}
 <section class="sm-bleed sm-hero">
   {{ with $hero }}
     <img class="sm-hero-bg nozoom" src="{{ .RelPermalink }}" alt="" role="presentation">
@@ -13,103 +10,30 @@
   <div class="sm-hero-shade"></div>
 
   <div class="sm-hero-inner">
-    <div class="sm-hero-main">
-      <div class="sm-identity">
-        {{ with $avatar }}
-          {{ $img := .Fill "240x240 q92" }}
-          <img class="sm-avatar nozoom" src="{{ $img.RelPermalink }}" width="88" height="88" alt="{{ $author.name }}">
-        {{ end }}
-        <p class="sm-handle">shellmod</p>
-      </div>
-
-      <h1 class="sm-name">{{ $author.name }}</h1>
-      <p class="sm-role">SOC Analyst L3 <i>/</i> Purple Teamer <i>/</i> Malware analysis &amp; development</p>
-
-      {{ with $author.bio }}<p class="sm-bio">{{ . | markdownify }}</p>{{ end }}
-
-      <div class="sm-actions">
-        <a class="sm-btn" href="{{ "posts/" | relLangURL }}">Read the posts</a>
-        <a class="sm-link" href="{{ "about/" | relLangURL }}">About me →</a>
-        {{ with $author.links }}
-          <span class="sm-socials">
-            {{ range $links := . }}
-              {{ range $name, $url := $links }}
-                <a href="{{ $url }}" target="_blank" rel="me noopener noreferrer" aria-label="{{ $name | title }}"
-                  title="{{ $name | title }}">{{ partial "icon.html" $name }}</a>
-              {{ end }}
-            {{ end }}
-          </span>
+    {{ with $avatar }}
+      {{ $img := .Fill "240x240 q92" }}
+      <img class="sm-avatar nozoom" src="{{ $img.RelPermalink }}" width="96" height="96" alt="{{ $author.name }}">
+    {{ end }}
+    <h1 class="sm-name">{{ $author.name }}</h1>
+    <p class="sm-role">Shellmod <i>/</i> {{ $author.headline }}</p>
+    <div class="sm-intro">{{ .Content }}</div>
+    {{ with $author.links }}
+      <div class="sm-socials">
+        {{ range $links := . }}
+          {{ range $name, $url := $links }}
+            <a href="{{ $url }}" target="_blank" rel="me noopener noreferrer" aria-label="{{ $name | title }}"
+              title="{{ $name | title }}">{{ partial "icon.html" $name }}</a>
+          {{ end }}
         {{ end }}
       </div>
-    </div>
-
-    <figure class="sm-term" aria-hidden="true">
-      <figcaption>~/lab</figcaption>
-      <pre><span class="p">$</span> ls
-samples/  sandbox/  loaders/  rules/
-<span class="p">$</span> ./analyze samples/invoice.exe
-<span class="k">packer</span>     UPX 3.96  <span class="c">→ unpacked</span>
-<span class="k">imports</span>    VirtualAlloc, CreateRemoteThread
-<span class="k">network</span>    POST /gate.php  <span class="c">every 60s</span>
-<span class="k">att&amp;ck</span>     T1055 · T1071.001
-<span class="k">output</span>     rules/invoice.yar  rules/invoice.yml
-<span class="p">$</span> <span class="sm-caret">_</span></pre>
-    </figure>
+    {{ end }}
   </div>
 </section>
 
-{{/* ---------- FOCUS ---------- */}}
-<section class="sm-section">
-  <header class="sm-head"><span>01</span><h2>Focus</h2></header>
-  <ol class="sm-focus">
-    <li>
-      <h3>Detect &amp; hunt</h3>
-      <p>L3 triage, investigations and incident response, plus proactive threat hunting across SIEM
-        and EDR telemetry, one hypothesis at a time.</p>
-    </li>
-    <li>
-      <h3>Malware analysis</h3>
-      <p>Static and dynamic analysis, sandboxing and unpacking. Pull out the IOCs, understand the
-        behaviour, write the YARA rule.</p>
-    </li>
-    <li>
-      <h3>Malware development</h3>
-      <p>I write my own loaders, injection and evasion techniques in an isolated lab to understand them
-        from the inside and detect them better.</p>
-    </li>
-    <li>
-      <h3>Offensive security</h3>
-      <p>Attack techniques, CTFs and adversary emulation, then back to the blue side to turn each
-        one into a detection. That's the purple loop.</p>
-    </li>
-  </ol>
-</section>
-
-{{/* ---------- MINDSET ---------- */}}
-<section class="sm-section">
-  <header class="sm-head"><span>02</span><h2>Mindset</h2></header>
-  <div class="sm-mindset">
-    <div class="sm-readme">{{ .Content }}</div>
-    <div class="sm-quotes">
-      {{ with $quote1 }}
-        <figure>
-          <img class="nozoom" src="{{ (.Fill "480x552 q90 Center").RelPermalink }}" alt="If you are tired, then do it tired." loading="lazy">
-        </figure>
-      {{ end }}
-      {{ with $quote2 }}
-        <figure>
-          <img class="nozoom" src="{{ (.Fill "415x477 q90 Center").RelPermalink }}" alt="Are you getting better every single day? That's the question." loading="lazy">
-        </figure>
-      {{ end }}
-    </div>
-  </div>
-</section>
-
-{{/* ---------- LATEST POSTS ---------- */}}
 {{ if .Site.Params.homepage.showRecent | default false }}
   <section class="sm-section">
     <header class="sm-head">
-      <span>03</span><h2>Latest posts</h2>
+      <h2>Latest posts</h2>
       <a class="sm-link" href="{{ .Site.Params.homepage.showMoreLinkDest | default "posts" | relLangURL }}">All posts →</a>
     </header>
     {{ partial "recent-articles/cardview.html" . }}
