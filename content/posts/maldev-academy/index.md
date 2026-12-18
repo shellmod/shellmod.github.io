@@ -27,7 +27,7 @@ if you have never built the primitive it relies on. Building and analyzing malwa
 subject seen from two ends, and I wanted a real map of both.
 
 This is a retex, not a tutorial: the subjects I explored, where my background helped, and where the
-cert sits — without the technical detail of any single technique. The thread running through all of
+cert sits, without the technical detail of any single technique. The thread running through all of
 it: malware does not invent new powers, it reuses the ones Windows already hands out.
 
 ## What Maldev Academy is
@@ -39,46 +39,46 @@ practical: you are given objectives and you build, not a multiple-choice quiz.
 
 ## Where my background helped, and where it did not
 
-A lot transferred. I already think in telemetry — what generates an event, what an analyst sees, where
-the gaps are — and that is exactly the mindset the evasion half rewards, because every technique is a
+A lot transferred. I already think in telemetry: what generates an event, what an analyst sees, where
+the gaps are. That is exactly the mindset the evasion half rewards, because every technique is a
 statement about what a defender can observe. Where it did not help was the low-level development
 itself: there is a real gap between recognizing a function in a report and building the primitive by
 hand. The friction was never conceptual, only the discipline of implementing each idea.
 
 ## The subjects I explored
 
-- **Windows internals and the PE format** — user vs kernel mode, system calls, the layered API down to
+- **Windows internals and the PE format.** User vs kernel mode, system calls, the layered API down to
   `ntdll`, virtual memory, and the structure of every `.exe` and `.dll`. The foundation everything
   else rests on.
-- **Payloads** — placement, encryption, string and import obfuscation, the many ways to trigger
+- **Payloads.** Placement, encryption, string and import obfuscation, the many ways to trigger
   execution, and staging the real payload from elsewhere.
-- **Process injection and creation** — the largest catalogue: running code inside another process, and
+- **Process injection and creation.** The largest catalogue: running code inside another process, and
   manipulating how a process is born so it does not look like what it is.
-- **AV and EDR evasion** — the hardest part. How detection actually works across a user-mode component
+- **AV and EDR evasion.** The hardest part. How detection actually works across a user-mode component
   and a kernel driver (signatures, API hooking, ETW, AMSI, memory scanning, kernel callbacks), and the
   techniques built to get under each. The lesson: no single trick is enough, a modern EDR must be
   answered on every layer at once.
-- **Credential access and post-exploitation** — dumping LSASS and the SAM, stealing browser cookies
+- **Credential access and post-exploitation.** Dumping LSASS and the SAM, stealing browser cookies
   and logins, token manipulation, keylogging, screenshots, in-memory tooling.
-- **Persistence** — registry, file system, services and scheduled tasks, WMI, COM hijacking, Electron.
+- **Persistence.** Registry, file system, services and scheduled tasks, WMI, COM hijacking, Electron.
   Getting code to run is only half the job.
-- **Delivery, C2 and anti-analysis** — DLL sideloading, BYOVD, packing, command-and-control, and the
+- **Delivery, C2 and anti-analysis.** DLL sideloading, BYOVD, packing, command-and-control, and the
   guardrails real malware ships with: anti-debug and anti-VM, kill dates and kill switches, execution
   gated on time or location.
 
 ## How I prepared
 
 1. **Do every module in order**, without skipping the fundamentals the hard parts assume.
-2. **Build each thing myself** instead of just reading it — the source in both C and Rust made that an
+2. **Build each thing myself** instead of just reading it. The source in both C and Rust made that an
    even better test of whether I had understood something.
 3. **Read everything as a defender too**: for each subject, what trace does it leave and how would I
    hunt it?
-4. **Treat analysis as part of the study** — the artifacts you learn to produce are the ones you learn
+4. **Treat analysis as part of the study.** The artifacts you learn to produce are the ones you learn
    to spot.
 
 ## Where this cert sits, and who it is for
 
-Maldev Academy is not a red-team operator certification — it will not teach engagement tradecraft or
+Maldev Academy is not a red-team operator certification. It will not teach engagement tradecraft or
 C2 operation end to end. What it gives you is the ground underneath all of that. If you come from
 offense, it is a rigorous way to replace borrowed tools with real understanding. If, like me, you come
 from detection and response, it is one of the best things you can do for your blue-team work: every
