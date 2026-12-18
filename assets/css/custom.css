@@ -1,6 +1,6 @@
 /* =========================================================
    Shellmod — custom layer on top of Blowfish
-   Warm graphite, one gold accent, hairlines, IBM Plex.
+   True black, one gold accent, hairlines, IBM Plex.
    ========================================================= */
 
 :root {
@@ -23,7 +23,11 @@ header nav a, #menu-wrapper a { font-family: var(--sm-mono); font-size: .92em; }
 /* Header blur: neutral instead of tinted */
 #menu-blur { background: rgb(var(--color-neutral-50) / .85) !important; box-shadow: none !important;
   border-bottom: 1px solid var(--sm-line); }
-.dark #menu-blur { background: rgb(var(--color-neutral-800) / .85) !important; }
+.dark #menu-blur { background: rgb(0 0 0 / .82) !important; }
+
+/* Pure black page in dark mode (no background images anywhere) */
+html.dark, .dark body { background: #000 !important; }
+.dark body { color: rgb(var(--color-neutral-200)); }
 
 ::selection { background: rgb(var(--color-primary-400) / .35); }
 
@@ -52,7 +56,7 @@ header nav a, #menu-wrapper a { font-family: var(--sm-mono); font-size: .92em; }
 }
 .dark .prose :not(pre) > code { color: rgb(var(--color-neutral-200)); background: rgb(var(--color-neutral-700) / .7); }
 
-/* Code blocks: graphite instead of the default blue-ish */
+/* Code blocks: raised just above the black page */
 .prose pre, .prose .highlight pre, .chroma {
   background: rgb(var(--color-neutral-900)) !important;
   border: 1px solid var(--sm-line);
@@ -97,8 +101,14 @@ article div.flex.rounded-md {
 }
 .dark .prose input[type="checkbox"]:checked { box-shadow: inset 0 0 0 2px rgb(var(--color-neutral-800)); }
 
-/* Cards (post lists): hairline, no glow */
-.dark a > div.border, .dark section a .border { transition: border-color .15s ease; }
+/* Cards (post lists): raised surface, hairline, gold on hover */
+.dark .article-link--card,
+.dark a > div.border, .dark section a .border {
+  background: rgb(var(--color-neutral-900));
+  border-color: var(--sm-line) !important;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.dark .article-link--card:hover { border-color: rgb(var(--color-primary-400) / .6) !important; }
 .dark a:hover > div.border, .dark section a:hover .border { border-color: rgb(var(--color-primary-400) / .6) !important; }
 
 /* =========================================================
@@ -106,27 +116,34 @@ article div.flex.rounded-md {
    ========================================================= */
 .sm-bleed { width: 100vw; margin-left: calc(50% - 50vw); }
 
-/* ---------- Hero: compact intro (always dark, it sits on a photo) ---------- */
+/* ---------- Hero: compact intro, pure black (no photo) ---------- */
 .sm-hero {
   position: relative;
   margin-top: -148px; /* slide under the fixed header spacer */
   overflow: hidden;
-  background: #0e0d0c;
-  color: #ece8e1;
+  background: #000;
+  color: #ededed;
+  border-bottom: 1px solid rgb(255 255 255 / .08);
 }
-.sm-hero-bg {
+/* Faint grid + a soft gold glow, fading out toward the bottom */
+.sm-hero::before {
+  content: "";
   position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: 78% 35%;
-  filter: grayscale(1) contrast(1.05) brightness(.75);
-  margin: 0 !important;
+  background-image:
+    linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  pointer-events: none;
 }
-.sm-hero-shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, #0e0d0c 0%, rgb(14 13 12 / .92) 40%, rgb(14 13 12 / .5) 75%, rgb(14 13 12 / .75) 100%),
-    linear-gradient(0deg, #0e0d0c 0%, transparent 35%);
+.sm-hero::after {
+  content: "";
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 55%; height: 120%;
+  background: radial-gradient(closest-side, rgb(var(--color-primary-500) / .12), transparent);
+  pointer-events: none;
 }
 .sm-hero-inner {
   position: relative; z-index: 1;
@@ -143,22 +160,22 @@ article div.flex.rounded-md {
   width: 6rem; height: 6rem;
   object-fit: cover;
   border-radius: 4px;
-  border: 1px solid rgb(255 255 255 / .18);
+  border: 1px solid rgb(var(--color-primary-400) / .35);
   margin: 0 0 1.5rem !important;
 }
 .sm-name {
   margin: 0;
   font: 600 clamp(2.2rem, 5vw, 3.4rem)/1.05 var(--sm-sans);
   letter-spacing: -0.03em;
-  color: #f6f3ee;
+  color: #fafafa;
 }
 .sm-role {
   margin: .8rem 0 1.2rem;
   font: 400 .9rem/1.6 var(--sm-mono);
   color: rgb(var(--color-primary-300));
 }
-.sm-role i { font-style: normal; color: #6f6a62; margin: 0 .35rem; }
-.sm-intro { max-width: 36rem; font-size: 1.05rem; line-height: 1.7; color: #b9b3a9; }
+.sm-role i { font-style: normal; color: #5c5c5c; margin: 0 .35rem; }
+.sm-intro { max-width: 36rem; font-size: 1.05rem; line-height: 1.7; color: #b3b3b3; }
 .sm-intro p { margin: 0 0 .6rem; }
 .sm-intro a {
   font: 500 .88rem var(--sm-mono);
@@ -168,8 +185,8 @@ article div.flex.rounded-md {
 }
 .sm-intro a:hover { opacity: .75; }
 .sm-socials { display: flex; gap: 1rem; margin-top: 1.4rem; font-size: 1.2rem; }
-.sm-socials a { color: #a29c92 !important; transition: color .15s ease; }
-.sm-socials a:hover { color: #f6f3ee !important; }
+.sm-socials a { color: #9a9a9a !important; transition: color .15s ease; }
+.sm-socials a:hover { color: rgb(var(--color-primary-300)) !important; }
 
 /* ---------- Latest posts ---------- */
 .sm-section { padding-top: 3.5rem; }

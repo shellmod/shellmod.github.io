@@ -1,14 +1,8 @@
 {{/* Custom homepage: short intro + latest posts */}}
 {{ $author := .Site.Params.Author }}
-{{ $hero := resources.Get "img/hero-home.jpg" }}
 {{ $avatar := resources.Get $author.image }}
 
 <section class="sm-bleed sm-hero">
-  {{ with $hero }}
-    <img class="sm-hero-bg nozoom" src="{{ .RelPermalink }}" alt="" role="presentation">
-  {{ end }}
-  <div class="sm-hero-shade"></div>
-
   <div class="sm-hero-inner">
     {{ with $avatar }}
       {{ $img := .Fill "240x240 q92" }}

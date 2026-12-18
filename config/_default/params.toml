@@ -1,4 +1,4 @@
-colorScheme = "mamba"             # custom scheme: assets/css/schemes/mamba.css (purple + gold)
+colorScheme = "mamba"             # custom scheme: assets/css/schemes/mamba.css (black + gold)
 defaultAppearance = "dark"
 autoSwitchAppearance = false
 
@@ -6,7 +6,6 @@ enableSearch = true
 enableCodeCopy = true
 mainSections = ["posts"]
 
-defaultBackgroundImage = "img/bg-default.jpg"
 highlightCurrentMenuArea = true
 smartTOC = true
 fingerprintAlgorithm = "sha512"
@@ -33,10 +32,9 @@ fingerprintAlgorithm = "sha512"
   showDate = true
   showDateUpdated = true
   showAuthor = true
-  showHero = true
-  heroStyle = "background"
-  layoutBackgroundBlur = true
-  layoutBackgroundHeaderSpace = true
+  showHero = false
+  heroStyle = "basic"
+  layoutBackgroundBlur = false
   showBreadcrumbs = true
   showDraftLabel = true
   showHeadingAnchors = true
@@ -50,8 +48,8 @@ fingerprintAlgorithm = "sha512"
   sharingLinks = ["linkedin", "x-twitter", "reddit", "email"]
 
 [list]
-  showHero = true
-  heroStyle = "background"
+  showHero = false
+  heroStyle = "basic"
   showBreadcrumbs = false
   showSummary = true
   showTableOfContents = false
@@ -62,7 +60,7 @@ fingerprintAlgorithm = "sha512"
   showTermCount = true
 
 [term]
-  showHero = true
-  heroStyle = "background"
+  showHero = false
+  heroStyle = "basic"
   groupByYear = false
   cardView = true
