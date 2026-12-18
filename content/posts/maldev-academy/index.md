@@ -16,7 +16,7 @@ authorized to test.
 {{< /alert >}}
 
 {{< figure
-  src="certificate.jpg"
+  src="featured.jpg"
   alt="Maldev Academy certificate of completion for the Malware Development course, awarded to Mame Birame SENE"
   caption="Certificate of completion for the Maldev Academy Malware Development course."
   >}}
