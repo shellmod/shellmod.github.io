@@ -36,13 +36,18 @@ hands out, and the whole craft is understanding those mechanisms better than the
 
 ## What Maldev Academy actually is
 
-Maldev Academy is a self-paced course built around a very long sequence of modules, from Windows
-fundamentals up to EDR evasion and post-exploitation, each paired with C code you are expected to
-write and run yourself. The certification at the end is practical: you are given objectives and you
-build, not a multiple-choice quiz. The advertised scope is broad — Windows internals, the PE format,
-payload execution, the full catalogue of process injection techniques, AV and EDR evasion, credential
-access — but the real content is narrower and deeper than the module list suggests. It is the same
-dozen foundations, revisited from a new angle every time.
+Maldev Academy is a self-paced course built around more than sixty modules, from Windows fundamentals
+up to EDR evasion, persistence and post-exploitation, each paired with source you are expected to
+write and run yourself. It is not static: the whole thing was rebuilt as a "2.0" through 2026, and the
+source for every module now ships in both C and Rust, which matters more than it sounds — being able
+to express the same primitive in two languages is a good test of whether you actually understood it or
+just copied it. The certification at the end is practical: you are given objectives and you build, not
+a multiple-choice quiz.
+
+The advertised scope is broad — Windows internals, the PE format, payload execution and staging, the
+full catalogue of process injection, AV and EDR evasion, credential access, persistence — but the real
+content is narrower and deeper than the module list suggests. It is the same dozen foundations,
+revisited from a new angle every time.
 
 ## Where my background helped, and where it did not
 
@@ -218,27 +223,42 @@ view is what the certification taught me that no single blog post about a single
 
 ## The rest of the surface, briefly
 
-Two large blocks round out the course and are worth naming even though I will not expand them here.
+Several large blocks round out the course and are worth naming even though I will not expand them here.
 
-**Injection and process creation.** A long catalogue — classic injection, mapping injection, thread
-hijacking, function and module stomping, then the family that rewrites how a process is *born* so it
-lies about what it is: process hollowing, herpaderping, ghosting, PPID and command-line spoofing. Each
-one is an exercise in understanding, very precisely, the order in which Windows creates a process and
-where the gaps are.
+**Injection and process creation.** A long catalogue — classic, APC and mapping injection, thread
+hijacking, threadless injection, reflective and sRDI loading, function and module stomping, then the
+family that rewrites how a process is *born* so it lies about what it is: process hollowing,
+herpaderping, ghosting, ghostly hollowing, PPID and command-line spoofing. Each one is an exercise in
+understanding, very precisely, the order in which Windows creates a process and where the gaps are.
 
 **Credential access and post-exploitation.** Dumping LSASS through handle duplication, through
-`RtlReportSilentProcessExit`, through the seclogon race, bypassing PPL, reading the SAM locally and
-remotely, plus keylogging and in-memory execution of .NET assemblies and Beacon Object Files. Every
-one is only understandable once you know the Windows subsystem it abuses, which is the whole point.
+`RtlReportSilentProcessExit`, through the seclogon race, bypassing PPL, reading the SAM locally,
+remotely and from disk, stealing Firefox and Chrome cookies and saved logins, token manipulation, plus
+keylogging, screenshots, and in-memory execution of .NET assemblies and Beacon Object Files. Every one
+is only understandable once you know the Windows subsystem it abuses, which is the whole point.
+
+**Persistence.** A full block on surviving a reboot: the registry, the file system, Windows services
+and scheduled tasks, WMI event subscriptions, COM object hijacking, even Electron applications. It is
+a useful reminder that getting code to run is only half the job, and that each of these is also a
+detection opportunity I now recognize faster.
+
+**Delivery, C2 and guardrails.** The course does not stop at the loader. There is DLL sideloading and
+BYOVD, a packer and PE manipulation, payload staging, hands-on work with the Havoc C2, and the
+anti-analysis guardrails real malware ships with: anti-debugging and anti-VM checks, kill dates and
+kill switches, working-hours and IP-based execution gating. These are the parts that decide whether a
+payload detonates on the analyst's sandbox or waits for the real target — and knowing them is exactly
+what lets you strip a sample's guardrails during analysis.
 
 ## How I prepared
 
 Four habits did most of the work:
 
-1. **Do every section, in order, without skipping the C.** The modules build on each other, and the
+1. **Do every section, in order, without skipping the code.** The modules build on each other, and the
    fundamentals I was tempted to skim were exactly the ones the hard parts assumed.
 2. **Re-implement each technique from scratch.** Running the provided code teaches you nothing. Typing
-   it, breaking it, and fixing your own `NTSTATUS` is what makes it stick.
+   it, breaking it, and fixing your own `NTSTATUS` is what makes it stick. When a technique felt
+   shaky, rewriting it in the other language — C after Rust, or the reverse — was a brutal but honest
+   way to find out whether I had understood it.
 3. **Read everything as a defender too.** For each technique I asked what artifact it leaves and how I
    would hunt it. That doubled the value and kept it anchored to my actual job.
 4. **Treat analysis as part of the study, not an afterthought.** Parsing a PE by hand, spotting the
