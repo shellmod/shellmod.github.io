@@ -15,12 +15,6 @@ understand how this software works. None of it is meant to be used against syste
 authorized to test.
 {{< /alert >}}
 
-{{< figure
-  src="featured.jpg"
-  alt="Maldev Academy certificate of completion for the Malware Development course, awarded to Mame Birame SENE"
-  caption="Certificate of completion for the Maldev Academy Malware Development course."
-  >}}
-
 I spend my days on the blue side: investigating, hunting, responding. I went through Maldev Academy
 and sat the certification not to collect a badge, but because you cannot properly take a sample apart
 if you have never built the primitive it relies on. Building and analyzing malware are the same
