@@ -234,5 +234,6 @@ Building PhantomDrop reinforced something I keep coming back to: the best way to
 
 ## References
 
+- [PhantomDrop (GitHub)](https://github.com/shellmod/PhantomDrop)
 - [SetFileInformationByHandle (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle)
 - [NtQueryInformationProcess (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess)
