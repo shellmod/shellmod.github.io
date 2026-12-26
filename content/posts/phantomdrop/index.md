@@ -15,7 +15,7 @@ understand how this software works. None of it is meant to be used against syste
 authorized to test.
 {{< /alert >}}
 
-After going through Maldev Academy, I wanted to build something that ties together several of the concepts I had studied: file operations, encryption, anti-analysis, self-deletion, in-memory execution. Not as separate exercises this time, but as a single pipeline where each stage feeds the next. That project became **PhantomDrop**.
+I wanted to build something that ties together several concepts I had studied separately: file operations, encryption, anti-analysis, self-deletion, in-memory execution. Not as isolated exercises this time, but as a single pipeline where each stage feeds the next. That project became **PhantomDrop**.
 
 The idea is simple: a dropper whose payload spends the absolute minimum time on disk. The encrypted shellcode is written to a temp file, read back into memory, the file is deleted, the dropper binary itself is deleted, and execution happens entirely in memory. When the process exits, nothing remains on disk, and nothing remains in RAM either.
 
@@ -237,4 +237,3 @@ Building PhantomDrop reinforced something I keep coming back to: the best way to
 - [@jonaslyk](https://twitter.com/jonaslyk) for the self-deletion technique
 - [SetFileInformationByHandle (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle)
 - [NtQueryInformationProcess (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess)
-- [Maldev Academy](https://maldevacademy.com/)
