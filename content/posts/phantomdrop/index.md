@@ -124,7 +124,7 @@ If `DeleteFileW` fails (the file might be locked by an EDR scanning it), there i
 
 ## Stage 5: Self-Delete the Dropper
 
-This is the technique documented by [@jonaslyk](https://twitter.com/jonaslyk). The dropper deletes its own binary while it is still running.
+The dropper deletes its own binary while it is still running.
 
 The approach works in two steps:
 
@@ -234,6 +234,5 @@ Building PhantomDrop reinforced something I keep coming back to: the best way to
 
 ## References
 
-- [@jonaslyk](https://twitter.com/jonaslyk) for the self-deletion technique
 - [SetFileInformationByHandle (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle)
 - [NtQueryInformationProcess (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess)
